@@ -1,29 +1,42 @@
 # Speak2Claim — Paytm Trust, Groq RAG Voice Assistant & Kavach AI
 
-> Built for the **Paytm Build for India AI Hackathon – Bengaluru**  
-> **Team:** Speak2Claim — Harshini A (Lead), Nagendra Ganesh Poojary
+An AI-native trust, voice-claims, and partner-protection prototype built for the **Paytm Build for India AI Hackathon – Bengaluru**.
 
-**Speak2Claim** unifies pre-PIN scam defense, a multilingual Groq RAG voice-and-claim copilot (English, Kannada, Hindi), and a **Partner Money & Kavach** payout-split flow inside one mobile-first web experience.
+**Speak2Claim** unifies pre-PIN scam defense, a multilingual Groq RAG voice-and-claim copilot (`EN`, `ಕನ್ನಡ`, `हिंदी`), and a **Partner Money & Kavach** payout-split workflow inside a mobile-first web experience.
+
+## Screenshots
+
+Upload your UI screenshots to a `docs/` folder in the repository (for example, `docs/voice-rag-chat.png` and `docs/live-tracker.png`), then commit so the paths below render on GitHub.
+
+| Voice RAG & Multilingual Assistant | Live Grievance Tracker |
+| :---: | :---: |
+| ![Voice RAG & Multilingual Assistant](docs/voice-rag-chat.png) | ![Live Grievance Tracker](docs/live-tracker.png) |
 
 ## Key Features
-* **Pre-PIN Trust & Scam Shield:** Evaluates recipient trust passports, QR payloads, SMS links, and receipt forensics before UPI PIN authorization.
-* **Multilingual Groq RAG Voice Assistant:** Policy-grounded chat and voice assistant (`EN`, `ಕನ್ನಡ`, `हिंदी`) that retrieves RBI/Paytm rules, logs structured grievance tickets (`PTM-GRV-...`), and prepares 1930 freeze dossiers.
-* **Single-Stream TTS Engine:** Guarded audio/speech synthesis (`POST /api/trust/tts` with browser fallback) preventing overlapping voices.
-* **Live Grievance Tracker:** End-to-end status tracking for stuck/failed UPI debits and dispute tickets.
-* **Partner Money & Kavach:** AI-guided payout splitting (`POST /api/partner/split-payout`) across spendable cash, EMI reserves, Kavach shift cover, and Digital Gold sweeps.
 
-## Tech Stack
-* **Frontend:** React, Vite (`frontend/src/App.jsx`, `frontend/src/components/PartnerMoneyBundle.jsx`)
-* **Backend:** FastAPI, Python, Uvicorn (`backend/main.py`)
-* **AI & Voice:** Groq RAG (`openai/gpt-oss-20b`), TTS endpoint with Web Speech API fallback, Web Speech Recognition
+- **Pre-PIN Trust & Scam Shield:** Evaluates recipient trust passports, QR payloads, SMS links, and receipt forensics before UPI PIN authorization.
+- **Multilingual Groq RAG Voice Assistant:** Policy-grounded chat and voice assistant (`EN`, `ಕನ್ನಡ`, `हिंदी`) that retrieves RBI/Paytm guidance, logs structured grievance tickets (`PTM-GRV-...`), and prepares 1930 freeze dossiers.
+- **Single-Stream TTS Engine:** Sequence-guarded audio synthesis (`POST /api/trust/tts` with browser `speechSynthesis` fallback) and blob-URL cleanup to prevent overlapping voices.
+- **Live Grievance Tracker:** End-to-end status tracking for stuck/failed UPI debits and dispute escalation states.
+- **Partner Money & Kavach:** AI-guided payout splitting (`POST /api/partner/split-payout`) across spendable cash, EMI reserves, Kavach shift cover, and Digital Gold sweeps.
+
+## Architecture & Tech Stack
+
+- **Frontend:** React, Vite (`frontend/src/App.jsx`, `frontend/src/components/PartnerMoneyBundle.jsx`)
+- **Backend:** FastAPI, Python, Uvicorn (`backend/main.py`)
+- **AI & Speech:** Groq RAG (`openai/gpt-oss-20b`), server TTS with Web Speech API fallback, Web Speech Recognition
 
 ## Project Structure
+
 ```text
 speaktoclaim-paytm-ai/
 ├── backend/
 │   ├── main.py
 │   ├── requirements.txt
 │   └── .env.example
+├── docs/
+│   ├── voice-rag-chat.png
+│   └── live-tracker.png
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
@@ -32,23 +45,3 @@ speaktoclaim-paytm-ai/
 │   └── package.json
 ├── .gitignore
 └── README.md
-
-Local Setup
-1. Backend (FastAPI)
-Bash
-cd backend
-python -m venv .venv
-.venv\Scripts\activate      # Windows PowerShell
-pip install -r requirements.txt
-cp .env.example .env        # Add your API keys to .env
-python -m uvicorn main:app --reload --port 8000
-2. Frontend (React + Vite)
-Bash
-cd frontend
-npm install
-npm run dev
-
-Regulatory & Privacy Alignment
-Designed to operate within RBI, NPCI, IRDAI, and SEBI frameworks using licensed banking/TPAP rails, regulated lending/NBFC partners, IRDAI-compliant insurers, and authorised Digital Gold partners.
-
-DPDP Act aligned: explicit user confirmation before PIN/freeze actions and zero raw call-audio retention.
