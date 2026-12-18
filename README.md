@@ -45,3 +45,32 @@ speaktoclaim-paytm-ai/
 │   └── package.json
 ├── .gitignore
 └── README.md
+```
+
+## Local Setup
+
+### 1. Backend (FastAPI)
+
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate      # Windows PowerShell
+pip install -r requirements.txt
+cp .env.example .env        # Add required API keys (never commit .env)
+python -m uvicorn main:app --reload --port 8000
+```
+
+### 2. Frontend (React + Vite)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` after the API is running on `http://127.0.0.1:8000`.
+
+## Regulatory & Privacy Alignment
+
+- Designed to align with **RBI, NPCI, IRDAI, and SEBI** guardrails across licensed banking/TPAP rails, regulated lending/NBFC partners, IRDAI-compliant insurers, and authorised Digital Gold partners.
+- **DPDP Act** posture: explicit user confirmation before PIN or freeze actions, with zero raw call-audio retention.
